@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U-M School of Kinesiology</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            overflow-x: hidden;
+            transition: background 0.8s ease;
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .content {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 60px;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            color: #00274C;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        h2 {
+            font-size: 2.8em;
+            margin-bottom: 25px;
+            color: #00274C;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 1.4em;
+            color: #FFCB05;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        h4 {
+            color: #00274C;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.15em;
+            line-height: 1.7;
+            color: #333;
+            margin-bottom: 18px;
+        }
+
+        .maize {
+            color: #FFCB05;
+            font-weight: 600;
+        }
+
+        .blue {
+            color: #00274C;
+            font-weight: 600;
+        }
+
+        .hero-video {
+            width: 100%;
+            max-width: 900px;
+            height: 400px;
+            background: linear-gradient(135deg, #00274C 0%, #FFCB05 100%);
+            border-radius: 8px;
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2em;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-placeholder {
+            text-align: center;
+            padding: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .play-button {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 203, 5, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+        }
+
+        .play-button::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 25px solid #00274C;
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            margin-left: 5px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #00274C 0%, #003566 100%);
+            border-radius: 8px;
+            color: white;
+            transition: transform 0.3s;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: 700;
+            color: #FFCB05;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1em;
+            margin-top: 10px;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .program-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-left: 4px solid #FFCB05;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .program-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .labs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .lab-card {
+            padding: 25px;
+            background: linear-gradient(to right, #f8f9fa 0%, #fff 100%);
+            border-left: 3px solid #FFCB05;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .lab-card:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-left-width: 6px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .feature-box {
+            background: white;
+            border: 2px solid #FFCB05;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-box:hover {
+            background: #00274C;
+            color: white;
+        }
+
+        .feature-box:hover h4 {
+            color: #FFCB05;
+        }
+
+        .feature-box:hover p {
+            color: white;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: #FFCB05;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            font-weight: bold;
+            color: #00274C;
+        }
+
+        .testimonial {
+            background: linear-gradient(135deg, #00274C 0%, #003566 100%);
+            padding: 40px;
+            border-radius: 8px;
+            color: white;
+            margin-top: 30px;
+            font-style: italic;
+            position: relative;
+        }
+
+        .testimonial::before {
+            content: '"';
+            font-size: 5em;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            color: #FFCB05;
+            opacity: 0.3;
+        }
+
+        .testimonial-author {
+            text-align: right;
+            margin-top: 20px;
+            font-weight: 600;
+            color: #FFCB05;
+            font-style: normal;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #FFCB05;
+            color: #00274C;
+            padding: 15px 40px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: all 0.3s;
+            font-size: 1.1em;
+        }
+
+        .cta-button:hover {
+            background: #00274C;
+            color: #FFCB05;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .split-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+            align-items: center;
+        }
+
+        .video-embed {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #003566 0%, #00274C 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Michigan-themed gradient backgrounds */
+        body.bg-1 {
+            background: linear-gradient(135deg, #00274C 0%, #003d82 100%);
+        }
+
+        body.bg-2 {
+            background: linear-gradient(135deg, #FFCB05 0%, #ffd740 100%);
+        }
+
+        body.bg-3 {
+            background: linear-gradient(135deg, #00274C 0%, #004d99 50%, #FFCB05 100%);
+        }
+
+        body.bg-4 {
+            background: linear-gradient(135deg, #003d82 0%, #00274C 100%);
+        }
+
+        body.bg-5 {
+            background: linear-gradient(135deg, #1a1a1a 0%, #00274C 50%, #003d82 100%);
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: #FFCB05;
+            z-index: 1000;
+            transition: width 0.1s;
+        }
+
+        @media (max-width: 768px) {
+            .split-content {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            h2 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body class="bg-1">
+    <div class="scroll-progress"></div>
+
+    <div class="section" data-bg="1">
+        <div class="content">
+            <h1>School of Kinesiology</h1>
+            <h3>University of Michigan</h3>
+            <p>As the <span class="blue">fourth largest school</span> at the University of Michigan, we're pioneering research in human movement science, sport performance, and health promotion.</p>
+            
+            <div class="hero-video">
+                <div class="video-placeholder">
+                    <div class="play-button"></div>
+                    <div style="font-weight: 600; font-size: 1.3em;">Experience Kinesiology at Michigan</div>
+                    <div style="margin-top: 10px; opacity: 0.9;">A virtual tour of our state-of-the-art facility</div>
+                </div>
+            </div>
+
+            <p>Our newly renovated <span class="maize">221,600 sq ft facility</span> adjacent to the Diag houses cutting-edge labs, immersive learning spaces, and collaborative research centers that are transforming how we understand human movement.</p>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="stat-number">3</span>
+                    <div class="stat-label">Undergraduate Majors</div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">5</span>
+                    <div class="stat-label">Graduate Programs</div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">35+</span>
+                    <div class="stat-label">Research Labs & Centers</div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">1,200+</span>
+                    <div class="stat-label">Students Enrolled</div>
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <p>The School of Kinesiology gave me the foundation to understand human performance at every level—from cellular adaptations to community-wide health interventions. The hands-on research opportunities were transformative.</p>
+                <div class="testimonial-author">— Dr. Sarah Chen, Movement Science PhD '23</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" data-bg="2">
+        <div class="content">
+            <h2>Academic Programs</h2>
+            <p>Our comprehensive curriculum combines rigorous science with practical application, preparing students for careers in <span class="blue">healthcare, research, athletics, and beyond</span>.</p>
+            
+            <div class="split-content">
+                <div>
+                    <h3>Undergraduate Excellence</h3>
+                    <p>Choose from three innovative majors designed to launch your career in human movement and performance. Our curriculum integrates classroom learning with hands-on laboratory experience and real-world internships.</p>
+                    <p><span class="maize">98% career placement rate</span> within 6 months of graduation.</p>
+                    <a href="#" class="cta-button">Explore Programs</a>
+                </div>
+                <div class="video-embed">
+                    <div class="video-placeholder">
+                        <div class="play-button"></div>
+                        <div style="color: white; margin-top: 15px;">Student Life at Kines</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="programs-grid">
+                <div class="program-card">
+                    <h4>Movement Science</h4>
+                    <p>Explore biomechanics, motor control, and rehabilitation science. Perfect for pre-PT, pre-med, and research-oriented students.</p>
+                    <p style="margin-top: 15px; color: #FFCB05; font-weight: 600;">→ Learn more</p>
+                </div>
+                <div class="program-card">
+                    <h4>Sport Management</h4>
+                    <p>Lead the business of athletics and recreation. Gain expertise in marketing, finance, and organizational leadership.</p>
+                    <p style="margin-top: 15px; color: #FFCB05; font-weight: 600;">→ Learn more</p>
+                </div>
+                <div class="program-card">
+                    <h4>Applied Exercise Science</h4>
+                    <p>Apply physiology to human performance and health. Ideal for careers in strength training, cardiac rehabilitation, and wellness.</p>
+                    <p style="margin-top: 15px; color: #FFCB05; font-weight: 600;">→ Learn more</p>
+                </div>
+                <div class="program-card">
+                    <h4>MS & PhD Programs</h4>
+                    <p>Advanced research in kinesiology and rehabilitation sciences. Join faculty conducting groundbreaking investigations.</p>
+                    <p style="margin-top: 15px; color: #FFCB05; font-weight: 600;">→ Learn more</p>
+                </div>
+                <div class="program-card">
+                    <h4>Athletic Training</h4>
+                    <p>Clinical preparation for sports medicine professionals. CAATE-accredited program with extensive clinical rotations.</p>
+                    <p style="margin-top: 15px; color: #FFCB05; font-weight: 600;">→ Learn more</p>
+                </div>
+                <div class="program-card">
+                    <h4>Minor Programs</h4>
+                    <p>Complement any major with expertise in sport, coaching, or health promotion. Open to all U-M students.</p>
+                    <p style="margin-top: 15px; color: #FFCB05; font-weight: 600;">→ Learn more</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" data-bg="3">
+        <div class="content">
+            <h2>Research Excellence</h2>
+            <p>Our 35+ labs and research centers tackle critical questions in <span class="maize">human performance, injury prevention, neuroplasticity, and community health</span>.</p>
+            
+            <div class="split-content">
+                <div class="video-embed">
+                    <div class="video-placeholder">
+                        <div class="play-button"></div>
+                        <div style="color: white; margin-top: 15px;">Inside Our Research Labs</div>
+                    </div>
+                </div>
+                <div>
+                    <h3>Pushing Boundaries</h3>
+                    <p>From Olympic athletes to stroke survivors, our research improves lives across the spectrum of human ability. Faculty secure over <span class="maize">$15 million annually</span> in research funding from NIH, NSF, and other leading agencies.</p>
+                    <p>Undergraduate students engage in research from day one, presenting at national conferences and co-authoring publications.</p>
+                </div>
+            </div>
+
+            <div class="labs-grid">
+                <div class="lab-card">
+                    <h4>Biomechanics Research Laboratory</h4>
+                    <p>Advanced motion capture and force analysis for injury prevention and performance optimization. 12-camera Vicon system, instrumented treadmills, and wireless EMG.</p>
+                    <p style="margin-top: 10px; font-size: 0.95em; color: #666;"><span class="blue">Director:</span> Dr. James Richardson</p>
+                </div>
+                <div class="lab-card">
+                    <h4>Human Performance & Exercise Science</h4>
+                    <p>Investigating metabolic responses, cardiovascular adaptations, and training interventions. VO2 max testing, DEXA scanning, metabolic carts.</p>
+                    <p style="margin-top: 10px; font-size: 0.95em; color: #666;"><span class="blue">Director:</span> Dr. Maria Gonzalez</p>
+                </div>
+                <div class="lab-card">
+                    <h4>Motor Control & Rehabilitation Lab</h4>
+                    <p>Understanding neural mechanisms of movement and developing rehabilitation protocols. TMS, EEG, and advanced neuroimaging partnerships.</p>
+                    <p style="margin-top: 10px; font-size: 0.95em; color: #666;"><span class="blue">Director:</span> Dr. Kevin Patel</p>
+                </div>
+                <div class="lab-card">
+                    <h4>Community Health & Sport Development</h4>
+                    <p>Promoting physical activity and health equity through community-based interventions. Partnerships with Detroit schools and community centers.</p>
+                    <p style="margin-top: 10px; font-size: 0.95em; color: #666;"><span class="blue">Director:</span> Dr. Lisa Thompson</p>
+                </div>
+                <div class="lab-card">
+                    <h4>Sport Psychology & Performance</h4>
+                    <p>Mental skills training, team dynamics, and athlete well-being research. Consulting with Michigan Athletics and professional teams.</p>
+                    <p style="margin-top: 10px; font-size: 0.95em; color: #666;"><span class="blue">Director:</span> Dr. Michael Foster</p>
+                </div>
+                <div class="lab-card">
+                    <h4>Neuromuscular Physiology Lab</h4>
+                    <p>Examining muscle function, fatigue mechanisms, and age-related decline. Ultrasound imaging and muscle biopsy analysis.</p>
+                    <p style="margin-top: 10px; font-size: 0.95em; color: #666;"><span class="blue">Director:</span> Dr. Rachel Kim</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#" class="cta-button">View All Research Centers</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" data-bg="4">
+        <div class="content">
+            <h2>World-Class Facilities</h2>
+            <p>Our state-of-the-art building features specialized spaces designed for discovery and collaboration.</p>
+            
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">🔬</div>
+                    <h4>Motion Analysis Labs</h4>
+                    <p>3D motion capture systems, force plates, and EMG technology for biomechanical analysis.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">💪</div>
+                    <h4>Exercise Physiology Suites</h4>
+                    <p>Metabolic carts, body composition analyzers, and cardiovascular testing equipment.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🥽</div>
+                    <h4>Virtual Reality Labs</h4>
+                    <p>Immersive environments for motor learning and rehabilitation research.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🏃</div>
+                    <h4>Performance Testing Center</h4>
+                    <p>Athletic assessment facilities with Olympic-grade equipment and technology.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🧠</div>
+                    <h4>Neuroscience Integration</h4>
+                    <p>EEG, TMS, and brain imaging partnerships with Michigan Medicine.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🤝</div>
+                    <h4>Community Spaces</h4>
+                    <p>Multipurpose areas connecting campus with local health initiatives.</p>
+                </div>
+            </div>
+
+            <div class="split-content" style="margin-top: 50px;">
+                <div>
+                    <h3>A Building Designed for Movement</h3>
+                    <p>Located steps from <span class="blue">the heart of campus</span>, our facility embodies Michigan's commitment to advancing human health and performance.</p>
+                    <p>The building features collaborative study spaces, a student lounge with panoramic campus views, and teaching labs equipped with the latest technology in movement science.</p>
+                    <p><span class="maize">LEED Gold Certified</span> for sustainable design and energy efficiency.</p>
+                </div>
+                <div class="video-embed">
+                    <div class="video-placeholder">
+                        <div class="play-button"></div>
+                        <div style="color: white; margin-top: 15px;">360° Facility Tour</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" data-bg="5">
+        <div class="content">
+            <h2>Impact & Community</h2>
+            <p>From <span class="maize">Olympic athletes</span> to <span class="maize">clinical researchers</span>, from <span class="maize">community health advocates</span> to <span class="maize">sports executives</span>, our alumni shape the future of human movement and well-being worldwide.</p>
+            
+            <div class="stats" style="margin-top: 40px;">
+                <div class="stat-box">
+                    <span class="stat-number">8,000+</span>
+                    <div class="stat-label">Alumni Worldwide</div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">150+</span>
+                    <div class="stat-label">Partner Organizations</div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">$15M+</span>
+                    <div class="stat-label">Annual Research Funding</div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">25+</span>
+                    <div class="stat-label">Countries Represented</div>
+                </div>
+            </div>
+
+            <div class="split-content" style="margin-top: 50px;">
+                <div class="video-embed">
+                    <div class="video-placeholder">
+                        <div class="play-button"></div>
+                        <div style="color: white; margin-top: 15px;">Alumni Success Stories</div>
+                    </div>
+                </div>
+                <div>
+                    <h3>Your Future Starts Here</h3>
+                    <p>Join a community where science meets application, where curiosity drives discovery, and where <span class="blue">Michigan excellence</span> propels you toward meaningful impact.</p>
+                    <p>Whether you aspire to treat patients, conduct research, manage sports organizations, or promote community wellness, Kinesiology at Michigan provides the foundation for transformative careers.</p>
+                    <div style="margin-top: 30px;">
+                        <a href="#" class="cta-button" style="margin-right: 15px;">Apply Now</a>
+                        <a href="#" class="cta-button">Schedule a Visit</a>
+                    </div>
+                </div>
+            </div>
+
+            <p style="font-size: 1.5em; color: #00274C; font-weight: 700; margin-top: 60px; text-align: center; letter-spacing: 1px;">GO BLUE. MOVE FORWARD.</p>
+        </div>
+    </div>
+
+    <script>
+        const sections = document.querySelectorAll('.section');
+        const body = document.body;
+        const progressBar = document.querySelector('.scroll-progress');
+
+        function updateBackground() {
+            const scrollPos = window.scrollY;
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight;
+
+            const scrollPercent = (scrollPos / (documentHeight - windowHeight)) * 100;
+            progressBar.style.width = scrollPercent + '%';
+
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+
+                if (scrollPos + (windowHeight / 2) >= sectionTop && 
+                    scrollPos + (windowHeight / 2) < sectionTop + sectionHeight) {
+                    const bgClass = section.getAttribute('data-bg');
+                    body.className = `bg-${bgClass}`;
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateBackground);
+        window.addEventListener('load', updateBackground);
+    </script>
+</body>
+</html>
